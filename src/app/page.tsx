@@ -11,6 +11,9 @@ import { ProductsPage } from "@/components/site/products";
 import { ProjectsPage } from "@/components/site/projects";
 import { ContactPage } from "@/components/site/contact";
 import { type PageId } from "@/lib/site-data";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
+import { ScrollProgress } from "@/components/site/scroll-progress";
+import { refreshScroll, scrollToTop } from "@/lib/scroll";
 
 const VALID_PAGES: PageId[] = ["home", "about", "services", "products", "projects", "contact"];
 
@@ -42,16 +45,19 @@ export default function Page() {
     () => "home" as PageId
   );
 
-  // Scroll to top + update document title on page change
+  // Scroll to top + update document title on page change; re-measure
+  // ScrollTrigger once the new page content has mounted.
   useEffect(() => {
-    window.scrollTo({ top: 0 });
+    scrollToTop(true);
     document.title = PAGE_TITLES[page];
+    const t = setTimeout(() => refreshScroll(), 350);
+    return () => clearTimeout(t);
   }, [page]);
 
   const navigate = useCallback(
     (next: PageId) => {
       if (next === page) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        scrollToTop(false);
         return;
       }
       window.location.hash = `/${next}`;
@@ -78,6 +84,8 @@ export default function Page() {
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <SmoothScroll />
+      <ScrollProgress />
       <FloatingNav current={page} onNavigate={navigate} />
 
       <main className="flex-1" id="main-content">

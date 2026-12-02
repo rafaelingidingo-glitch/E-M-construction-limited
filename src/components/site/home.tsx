@@ -1,7 +1,10 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "@/lib/scroll";
 import {
   ArrowDown,
   ArrowRight,
@@ -26,6 +29,16 @@ import {
 } from "@/lib/site-data";
 import { Reveal, StaggerGroup, StaggerItem, ParallaxImage } from "@/components/site/motion";
 import {
+  ClipReveal,
+  DepthParallax,
+  ScrubProgress,
+  WordReveal,
+} from "@/components/site/reveal-effects";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
+import {
   TitleWhoWeAre,
   TitleWhatWeDo,
   TitleMaterials,
@@ -43,14 +56,19 @@ interface HomeProps {
 // ================================================================
 
 function Hero({ onNavigate }: HomeProps) {
+  const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
   const bgY = useTransform(scrollYProgress, [0, 1], [0, 110]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.18, 1.32]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
   const overlayOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.4]);
+
+  const HERO_LINES = ["Building Quality.", "Delivering Excellence."];
 
   return (
     <section ref={ref} className="relative" aria-label="Welcome">
@@ -60,7 +78,7 @@ function Hero({ onNavigate }: HomeProps) {
           <motion.img
             src={IMAGES.heroBuilding}
             alt="Modern commercial building facade against a clear sky"
-            style={{ y: bgY, scale: 1.18 }}
+            style={{ y: bgY, scale: bgScale }}
             className="absolute inset-0 h-full w-full object-cover will-change-transform"
           />
         </div>
@@ -72,18 +90,29 @@ function Hero({ onNavigate }: HomeProps) {
 
         {/* Content */}
         <motion.div
-          style={{ y: contentY }}
+          style={{ y: contentY, opacity: contentOpacity }}
           className="relative flex min-h-[86vh] flex-col justify-end px-5 pb-8 pt-32 sm:min-h-[90vh] sm:px-9 sm:pb-10 lg:px-12"
         >
           <div className="max-w-3xl">
-            <Reveal delay={0.05}>
-              <h1 className="text-[2.6rem] font-bold leading-[1.05] text-white sm:text-6xl lg:text-[4.4rem]">
-                Building Quality.
-                <br />
-                Delivering Excellence.
-              </h1>
-            </Reveal>
-            <Reveal delay={0.2}>
+            <h1 className="text-[2.6rem] font-bold leading-[1.05] text-white sm:text-6xl lg:text-[4.4rem]">
+              {HERO_LINES.map((line, i) => (
+                <span key={line} className="block overflow-hidden pb-1 -mb-1">
+                  <motion.span
+                    className="block will-change-transform"
+                    initial={reduce ? false : { yPercent: 115 }}
+                    animate={{ yPercent: 0 }}
+                    transition={{
+                      duration: 1.1,
+                      delay: 0.25 + i * 0.15,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    {line}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
+            <Reveal delay={0.5}>
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
                 Reliable construction services and quality building materials to
                 support your projects from foundation to completion.
@@ -172,38 +201,45 @@ function Introduction({ onNavigate }: HomeProps) {
   return (
     <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24" aria-labelledby="intro-heading">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        {/* Photo with brand accents */}
-        <Reveal direction="right" className="relative">
-          <div className="absolute -left-3 -top-3 h-24 w-24 rounded-3xl bg-cream sm:h-28 sm:w-28" aria-hidden="true" />
-          <div className="relative overflow-hidden rounded-[1.75rem] shadow-[0_20px_50px_rgba(34,34,34,0.12)]">
+        {/* Photo with brand accents — cinematic clip reveal + layered depth */}
+        <div className="relative">
+          <DepthParallax
+            speed={0.12}
+            className="absolute -left-3 -top-3 h-24 w-24 sm:h-28 sm:w-28"
+          >
+            <div className="h-full w-full rounded-3xl bg-cream" aria-hidden="true" />
+          </DepthParallax>
+          <ClipReveal
+            rounded="1.75rem"
+            className="relative overflow-hidden rounded-[1.75rem] shadow-[0_20px_50px_rgba(34,34,34,0.12)]"
+          >
             <img
               src={IMAGES.introWorkers}
               alt="Construction workers placing concrete on site"
               loading="lazy"
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-[4/3] w-full object-cover will-change-transform"
             />
-          </div>
-          <div className="absolute -bottom-4 -right-3 flex items-center gap-2.5 rounded-2xl bg-charcoal px-4 py-3 text-white shadow-xl sm:-right-5">
-            <HardHat className="h-5 w-5 text-brand" aria-hidden="true" />
-            <span className="text-xs font-medium leading-tight sm:text-sm">
-              Construction services
-              <br />
-              <span className="text-white/60">&amp; materials supply</span>
-            </span>
-          </div>
-        </Reveal>
+          </ClipReveal>
+          <DepthParallax speed={0.3} className="absolute -bottom-4 -right-3 sm:-right-5">
+            <div className="flex items-center gap-2.5 rounded-2xl bg-charcoal px-4 py-3 text-white shadow-xl">
+              <HardHat className="h-5 w-5 text-brand" aria-hidden="true" />
+              <span className="text-xs font-medium leading-tight sm:text-sm">
+                Construction services
+                <br />
+                <span className="text-white/60">&amp; materials supply</span>
+              </span>
+            </div>
+          </DepthParallax>
+        </div>
 
         {/* Copy */}
         <div>
           <TitleWhoWeAre id="intro-heading" />
-          <Reveal delay={0.16}>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-mutedtxt sm:text-[17px]">
-              E&amp;M Construction Company Limited is a Tanzanian construction company dedicated to
-              delivering reliable construction services and supplying quality building materials.
-              From residential homes to commercial and civil works, we support our clients through
-              every stage of the build — from foundation to completion.
-            </p>
-          </Reveal>
+          <WordReveal
+            className="mt-6 max-w-2xl text-base leading-relaxed text-mutedtxt sm:text-[17px]"
+            text="E&M Construction Company Limited is a Tanzanian construction company dedicated to delivering reliable construction services and supplying quality building materials. From residential homes to commercial and civil works, we support our clients through every stage of the build — from foundation to completion."
+            delay={0.15}
+          />
           <Reveal delay={0.32}>
             <button
               onClick={() => onNavigate("about")}
@@ -252,22 +288,24 @@ function ServicesSection({ onNavigate }: HomeProps) {
         </div>
 
         <StaggerGroup className="mt-10 grid gap-5 md:grid-cols-3" stagger={0.14}>
-          {SERVICES.map((service) => (
+          {SERVICES.map((service, idx) => (
             <StaggerItem key={service.slug} className="h-full">
               <article className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-white shadow-[0_6px_24px_rgba(34,34,34,0.06)] transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(34,34,34,0.12)]">
-                <div className="relative overflow-hidden">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span
-                    className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-charcoal"
-                  >
-                    Service
-                  </span>
-                </div>
+                <ClipReveal rounded="0" delay={(idx % 3) * 0.1}>
+                  <div className="relative overflow-hidden">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span
+                      className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-charcoal"
+                    >
+                      Service
+                    </span>
+                  </div>
+                </ClipReveal>
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <h3 className="text-lg font-bold text-charcoal sm:text-xl">
                     {service.title}
@@ -312,17 +350,19 @@ function MaterialsSection() {
       </Reveal>
 
       <StaggerGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" stagger={0.1}>
-        {PRODUCTS.map((product) => (
+        {PRODUCTS.map((product, idx) => (
           <StaggerItem key={product.id} className="h-full">
             <article className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-black/5 bg-lightgrey transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(34,34,34,0.12)]">
-              <div className="relative overflow-hidden rounded-t-[1.5rem]">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  loading="lazy"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
+              <ClipReveal rounded="0" delay={(idx % 3) * 0.08}>
+                <div className="relative overflow-hidden">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+              </ClipReveal>
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-base font-bold text-charcoal sm:text-lg">
                   {product.name}
@@ -384,6 +424,8 @@ const VALUE_POINTS = [
 ];
 
 function WhyChooseUs() {
+  const cardsRef = useRef<HTMLDivElement | null>(null);
+
   return (
     <section className="bg-lightgrey py-16 sm:py-24" aria-labelledby="why-heading">
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
@@ -409,8 +451,21 @@ function WhyChooseUs() {
           </Reveal>
         </div>
 
-        {/* Scrolling value cards */}
-        <div className="flex flex-col gap-5">
+        {/* Scrolling value cards — with scrub-driven progress rail */}
+        <div ref={cardsRef} className="relative flex flex-col gap-5">
+          {/* progress rail (desktop) */}
+          <div
+            className="absolute -left-6 top-2 hidden h-[calc(100%-1rem)] w-[2px] bg-charcoal/10 lg:block"
+            aria-hidden="true"
+          >
+            <ScrubProgress
+              vertical
+              triggerRef={cardsRef}
+              start="top 62%"
+              end="bottom 65%"
+              className="h-full w-full bg-brand"
+            />
+          </div>
           {VALUE_POINTS.map((point, i) => (
             <Reveal key={point.title} delay={i * 0.06}>
               <article className="group flex items-start gap-5 rounded-[1.5rem] bg-white p-5 shadow-[0_6px_24px_rgba(34,34,34,0.05)] transition-all duration-300 hover:shadow-[0_16px_40px_rgba(34,34,34,0.10)] sm:p-7">
@@ -437,118 +492,150 @@ function WhyChooseUs() {
 }
 
 // ================================================================
-// FEATURED PROJECTS — editorial gallery
+// FEATURED PROJECTS — pinned horizontal gallery driven by
+// vertical scrolling (GSAP ScrollTrigger + scrub)
 // ================================================================
 
 function FeaturedProjects({ onNavigate }: HomeProps) {
-  const featured = PROJECTS.slice(0, 5);
-  const [first, second, ...rest] = featured;
+  const featured = PROJECTS.slice(0, 6);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const progressRef = useRef<HTMLDivElement | null>(null);
+  const [reduced] = useState(() => prefersReducedMotion());
+
+  useEffect(() => {
+    if (reduced) return;
+    const ctx = gsap.context(() => {
+      const track = trackRef.current;
+      const wrap = wrapRef.current;
+      if (!track || !wrap) return;
+
+      const distance = () => Math.max(0, track.scrollWidth - wrap.clientWidth);
+
+      gsap.to(track, {
+        x: () => -distance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: () => `+=${distance()}`,
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            if (progressRef.current) {
+              gsap.set(progressRef.current, { scaleX: self.progress });
+            }
+          },
+        },
+      });
+    }, sectionRef);
+    return () => ctx.revert();
+  }, [reduced]);
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24" aria-labelledby="projects-heading">
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div>
-          <TitleFeatured id="projects-heading" />
-          <Reveal delay={0.16}>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-mutedtxt">
-              A selection of images representing the type of projects we undertake.
-              Authentic E&amp;M project photographs will be featured as they become available.
-            </p>
+    <section
+      ref={sectionRef}
+      className="overflow-hidden bg-white py-16 sm:py-20"
+      aria-labelledby="projects-heading"
+    >
+      {/* Header */}
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <TitleFeatured id="projects-heading" />
+            <Reveal delay={0.16}>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-mutedtxt">
+                A selection of images representing the type of projects we undertake.
+                Authentic E&amp;M project photographs will be featured as they become available.
+              </p>
+            </Reveal>
+          </div>
+          <Reveal delay={0.2}>
+            <button
+              onClick={() => onNavigate("projects")}
+              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-charcoal/20 px-5 py-2.5 text-sm font-semibold text-charcoal transition-colors hover:border-charcoal hover:bg-lightgrey"
+            >
+              View All Projects
+              <ArrowUpRight className="h-4 w-4 text-brand" aria-hidden="true" />
+            </button>
           </Reveal>
         </div>
-        <Reveal delay={0.2}>
-          <button
-            onClick={() => onNavigate("projects")}
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-charcoal/20 px-5 py-2.5 text-sm font-semibold text-charcoal transition-colors hover:border-charcoal hover:bg-lightgrey"
-          >
-            View All Projects
-            <ArrowUpRight className="h-4 w-4 text-brand" aria-hidden="true" />
-          </button>
-        </Reveal>
       </div>
 
-      {/* Editorial layout: large feature + supporting grid */}
-      <div className="mt-12 grid gap-5 lg:grid-cols-2">
-        <Reveal direction="right" className="lg:row-span-2">
-          <figure className="group relative h-full min-h-[320px] overflow-hidden rounded-[1.5rem] lg:min-h-[560px]">
-            <img
-              src={first.image}
-              alt={first.name}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" aria-hidden="true" />
-            <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
-              <div>
-                <span className="rounded-full bg-brand px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
-                  {first.category}
+      {/* Horizontal track — moves sideways as you scroll down */}
+      <div
+        ref={wrapRef}
+        className={
+          reduced
+            ? "mt-10 overflow-x-auto no-scrollbar sm:mt-14"
+            : "mt-10 overflow-hidden sm:mt-14"
+        }
+      >
+        <div
+          ref={trackRef}
+          className={`flex w-max gap-5 px-5 will-change-transform sm:px-8 ${
+            reduced ? "snap-x snap-mandatory" : ""
+          }`}
+        >
+          {featured.map((project, i) => (
+            <figure
+              key={project.id}
+              className={`group relative h-[380px] w-[82vw] max-w-[560px] shrink-0 snap-center overflow-hidden rounded-[1.5rem] sm:h-[440px] sm:w-[520px] ${
+                i % 2 === 1 ? "sm:mt-8" : ""
+              }`}
+            >
+              <img
+                src={project.image}
+                alt={project.name}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+                aria-hidden="true"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                <span
+                  className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${
+                    i === 0
+                      ? "bg-brand text-white"
+                      : "bg-white/90 text-charcoal"
+                  }`}
+                >
+                  {project.category}
                 </span>
                 <h3 className="mt-3 text-xl font-bold text-white sm:text-2xl">
-                  {first.name}
+                  {project.name}
                 </h3>
                 <p className="mt-1 flex items-center gap-1.5 text-xs text-white/70 sm:text-sm">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  {first.location}
+                  {project.location}
                 </p>
-              </div>
-            </figcaption>
-          </figure>
-        </Reveal>
-
-        <Reveal direction="left">
-          <figure className="group relative h-full min-h-[260px] overflow-hidden rounded-[1.5rem]">
-            <img
-              src={second.image}
-              alt={second.name}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" aria-hidden="true" />
-            <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-              <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-charcoal">
-                {second.category}
-              </span>
-              <h3 className="mt-2.5 text-lg font-bold text-white sm:text-xl">
-                {second.name}
-              </h3>
-              <p className="mt-1 flex items-center gap-1.5 text-xs text-white/70">
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                {second.location}
-              </p>
-            </figcaption>
-          </figure>
-        </Reveal>
-
-        <div className="grid gap-5 sm:grid-cols-3">
-          {rest.slice(0, 3).map((project, i) => (
-            <Reveal key={project.id} delay={0.08 * i}>
-              <figure className="group relative h-full min-h-[180px] overflow-hidden rounded-[1.5rem]">
-                <img
-                  src={project.image}
-                  alt={project.name}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" aria-hidden="true" />
-                <figcaption className="absolute inset-x-0 bottom-0 p-4">
-                  <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-charcoal">
-                    {project.category}
-                  </span>
-                  <h3 className="mt-2 text-sm font-bold text-white">{project.name}</h3>
-                  <p className="mt-0.5 text-[11px] text-white/70">{project.location}</p>
-                </figcaption>
-              </figure>
-            </Reveal>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>
 
-      <Reveal delay={0.1}>
-        <p className="mt-6 flex items-center gap-2 text-xs text-mutedtxt">
-          <Layers className="h-3.5 w-3.5 text-steel-deep" aria-hidden="true" />
-          The photographs above are representative imagery, not claimed as completed E&amp;M projects.
-        </p>
-      </Reveal>
+      {/* Gallery progress + honesty note */}
+      <div className="mx-auto mt-8 w-full max-w-6xl px-5 sm:px-8">
+        <div className="h-px w-full bg-charcoal/10" aria-hidden="true">
+          <div
+            ref={progressRef}
+            className="h-full w-full origin-left scale-x-0 bg-brand"
+            style={{ willChange: "transform" }}
+          />
+        </div>
+        <Reveal delay={0.1}>
+          <p className="mt-5 flex items-center gap-2 text-xs text-mutedtxt">
+            <Layers className="h-3.5 w-3.5 text-steel-deep" aria-hidden="true" />
+            The photographs above are representative imagery, not claimed as completed E&amp;M projects.
+          </p>
+        </Reveal>
+      </div>
     </section>
   );
 }
@@ -558,12 +645,70 @@ function FeaturedProjects({ onNavigate }: HomeProps) {
 // ================================================================
 
 function CtaSection({ onNavigate }: HomeProps) {
+  const panelRef = useRef<HTMLDivElement | null>(null);
+
+  // Fluid light → dark transition: the charcoal panel un-clips and
+  // settles while its glow accents drift at a slower depth layer.
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        panelRef.current,
+        { clipPath: "inset(12% 9% 12% 9% round 40px)", scale: 0.96 },
+        {
+          clipPath: "inset(0% 0% 0% 0% round 32px)",
+          scale: 1,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: panelRef.current,
+            start: "top 90%",
+            end: "top 38%",
+            scrub: 0.8,
+          },
+        }
+      );
+      gsap.to("[data-glow='1']", {
+        yPercent: -26,
+        ease: "none",
+        scrollTrigger: {
+          trigger: panelRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+      gsap.to("[data-glow='2']", {
+        yPercent: 22,
+        ease: "none",
+        scrollTrigger: {
+          trigger: panelRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    }, panelRef);
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="px-5 pb-16 sm:px-8 sm:pb-24" aria-labelledby="cta-heading">
-      <div className="relative mx-auto w-full max-w-6xl overflow-hidden rounded-[2rem] bg-charcoal px-6 py-14 text-center sm:px-12 sm:py-20">
-        {/* soft brand glow accents */}
-        <div className="absolute -left-20 -top-24 h-64 w-64 rounded-full bg-brand/20 blur-3xl" aria-hidden="true" />
-        <div className="absolute -bottom-28 -right-16 h-72 w-72 rounded-full bg-sage/15 blur-3xl" aria-hidden="true" />
+    <section className="px-5 pb-16 pt-6 sm:px-8 sm:pb-24" aria-labelledby="cta-heading">
+      <div
+        ref={panelRef}
+        className="relative mx-auto w-full max-w-6xl overflow-hidden rounded-[2rem] bg-charcoal px-6 py-14 text-center sm:px-12 sm:py-20"
+        style={{ willChange: "clip-path, transform" }}
+      >
+        {/* soft brand glow accents — depth layer */}
+        <div
+          data-glow="1"
+          className="absolute -left-20 -top-24 h-64 w-64 rounded-full bg-brand/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          data-glow="2"
+          className="absolute -bottom-28 -right-16 h-72 w-72 rounded-full bg-sage/15 blur-3xl"
+          aria-hidden="true"
+        />
 
         <Reveal direction="none" className="relative">
           <TitleGetInTouch id="cta-heading" />

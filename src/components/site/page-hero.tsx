@@ -1,6 +1,15 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Reveal, ParallaxImage } from "@/components/site/motion";
+import { MaskedHeading } from "@/components/site/reveal-effects";
+import { prefersReducedMotion } from "@/lib/scroll";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 interface PageHeroProps {
   eyebrow: string;
@@ -10,11 +19,37 @@ interface PageHeroProps {
   alt: string;
 }
 
-// Image-led hero used at the top of every inner page
+// Image-led hero used at the top of every inner page.
+// The photograph un-clips and settles on mount for a cinematic entrance.
 export function PageHero({ eyebrow, title, subtitle, image, alt }: PageHeroProps) {
+  const mediaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const el = mediaRef.current;
+    if (!el) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { clipPath: "inset(0% 0% 26% 0%)", scale: 1.12 },
+        {
+          clipPath: "inset(0% 0% 0% 0%)",
+          scale: 1,
+          duration: 1.5,
+          ease: "power3.out",
+        }
+      );
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section className="relative overflow-hidden rounded-b-[1.75rem] bg-charcoal pt-28 sm:pt-32">
-      <ParallaxImage src={image} alt={alt} amplitude={60} scale={1.2} priority />
+      <div ref={mediaRef} className="absolute inset-0" style={{ willChange: "clip-path, transform" }}>
+        <ParallaxImage src={image} alt={alt} amplitude={60} scale={1.2} priority />
+      </div>
       {/* readability overlay */}
       <div
         className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/70"
@@ -27,11 +62,9 @@ export function PageHero({ eyebrow, title, subtitle, image, alt }: PageHeroProps
             {eyebrow}
           </p>
         </Reveal>
-        <Reveal delay={0.08} direction="up">
-          <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
-            {title}
-          </h1>
-        </Reveal>
+        <MaskedHeading as="h1" className="max-w-3xl text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
+          {title}
+        </MaskedHeading>
         {subtitle && (
           <Reveal delay={0.16} direction="up">
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
@@ -70,15 +103,13 @@ export function SectionHeading({
           {eyebrow}
         </p>
       </Reveal>
-      <Reveal delay={0.08}>
-        <h2
-          className={`text-3xl font-bold leading-[1.12] sm:text-4xl lg:text-[2.6rem] ${
-            dark ? "text-white" : "text-charcoal"
-          }`}
-        >
-          {title}
-        </h2>
-      </Reveal>
+      <MaskedHeading
+        className={`text-3xl font-bold leading-[1.12] sm:text-4xl lg:text-[2.6rem] ${
+          dark ? "text-white" : "text-charcoal"
+        }`}
+      >
+        {title}
+      </MaskedHeading>
       {description && (
         <Reveal delay={0.16}>
           <p
