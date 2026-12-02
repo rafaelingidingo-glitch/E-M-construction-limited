@@ -215,7 +215,7 @@ function Introduction({ onNavigate }: HomeProps) {
           >
             <img
               src={IMAGES.introWorkers}
-              alt="Construction workers placing concrete on site"
+              alt="E&M engineers in branded safety helmets reviewing construction plans"
               loading="lazy"
               className="aspect-[4/3] w-full object-cover will-change-transform"
             />

@@ -25,8 +25,8 @@ export const IMAGES = {
   // Hero — modern glass building against blue sky (Pexels #323705)
   heroBuilding: px(323705, 1800),
   heroBuildingSmall: px(323705, 900),
-  // Company introduction — workers placing concrete (Pexels #2219024)
-  introWorkers: px(2219024, 1200),
+  // Company introduction — E&M engineers reviewing construction plans (official brand photo)
+  introWorkers: "/intro-engineers.png",
   // About page
   blueprint: px(1109541, 1200),
   teamPlans: px(1216589, 1200),
