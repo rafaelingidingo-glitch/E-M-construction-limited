@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/site/motion";
-import { cn } from "@/lib/utils";
 
 // ================================================================
 // Art-directed section titles — every heading gets its own identity.
@@ -16,37 +15,16 @@ import { cn } from "@/lib/utils";
 ---------------------------------------------------------------- */
 export function TitleWhoWeAre({ id }: { id?: string }) {
   return (
-    <div className="relative" aria-label="Who we are">
-      {/* index rail */}
-      <Reveal direction="none">
-        <div className="mb-5 flex items-center gap-3">
-          <span className="font-archivo text-xs font-bold tracking-[0.3em] text-brand">01</span>
-          <span className="h-px w-12 bg-charcoal/25" aria-hidden="true" />
-          <span className="font-archivo text-[10px] font-semibold uppercase tracking-[0.35em] text-mutedtxt sm:text-[11px]">
-            About the Company
+    <div aria-label="Who we are">
+      <Reveal>
+        <h2 id={id} className="font-display uppercase leading-[0.94]">
+          <span className="block text-[clamp(2.6rem,7.5vw,5.6rem)] text-navy">Who We</span>
+          <span className="mt-1 flex items-baseline gap-2">
+            <span className="stroke-navy text-[clamp(2.6rem,7.5vw,5.6rem)]">Are</span>
+            <span className="shine-orange text-[clamp(2.6rem,7.5vw,5.6rem)] leading-none">.</span>
           </span>
-        </div>
+        </h2>
       </Reveal>
-
-      <div className="relative">
-        {/* ghost number backdrop */}
-        <span
-          className="font-display ghost-word absolute -top-7 right-0 hidden select-none text-[7rem] leading-none sm:block lg:text-[9rem]"
-          aria-hidden="true"
-        >
-          01
-        </span>
-
-        <Reveal delay={0.08}>
-          <h2 id={id} className="font-display uppercase leading-[0.94]">
-            <span className="block text-[clamp(2.6rem,7.5vw,5.6rem)] text-navy">Who We</span>
-            <span className="mt-1 flex items-baseline gap-2">
-              <span className="stroke-navy text-[clamp(2.6rem,7.5vw,5.6rem)]">Are</span>
-              <span className="shine-orange text-[clamp(2.6rem,7.5vw,5.6rem)] leading-none">.</span>
-            </span>
-          </h2>
-        </Reveal>
-      </div>
     </div>
   );
 }
@@ -59,18 +37,7 @@ export function TitleWhoWeAre({ id }: { id?: string }) {
 export function TitleWhatWeDo({ id }: { id?: string }) {
   return (
     <div aria-label="What we do">
-      <Reveal direction="none">
-        <div className="mb-5 flex items-center gap-3">
-          <span className="font-display text-xl leading-none text-brand" aria-hidden="true">
-            {"//"}
-          </span>
-          <span className="font-archivo text-[10px] font-semibold uppercase tracking-[0.35em] text-steel-deep sm:text-[11px]">
-            Services — 02
-          </span>
-        </div>
-      </Reveal>
-
-      <Reveal delay={0.08}>
+      <Reveal>
         <h2
           id={id}
           className="font-display flex flex-wrap items-center gap-x-4 gap-y-3 uppercase leading-[0.95]"
@@ -97,17 +64,7 @@ export function TitleWhatWeDo({ id }: { id?: string }) {
 export function TitleMaterials({ id }: { id?: string }) {
   return (
     <div aria-label="Building materials" className="mx-auto max-w-3xl text-center">
-      <Reveal direction="none">
-        <div className="mb-5 flex items-center justify-center gap-3">
-          <span className="h-px w-10 bg-charcoal/20" aria-hidden="true" />
-          <span className="font-archivo text-[10px] font-semibold uppercase tracking-[0.35em] text-mutedtxt sm:text-[11px]">
-            Material Supply — 03
-          </span>
-          <span className="h-px w-10 bg-charcoal/20" aria-hidden="true" />
-        </div>
-      </Reveal>
-
-      <Reveal delay={0.08}>
+      <Reveal>
         <h2 id={id} className="font-display uppercase leading-none">
           <span className="flex items-center justify-center gap-3 sm:gap-5">
             <span className="text-brand" aria-hidden="true">
@@ -141,18 +98,7 @@ export function TitleMaterials({ id }: { id?: string }) {
 export function TitleWhyUs({ id }: { id?: string }) {
   return (
     <div aria-label="Why choose us">
-      <Reveal direction="none">
-        <div className="mb-5 flex items-center gap-3">
-          <span className="flex h-7 items-center rounded-md bg-charcoal px-2 font-archivo text-[10px] font-bold tracking-[0.25em] text-white">
-            04
-          </span>
-          <span className="font-archivo text-[10px] font-semibold uppercase tracking-[0.35em] text-mutedtxt sm:text-[11px]">
-            Why Choose Us
-          </span>
-        </div>
-      </Reveal>
-
-      <Reveal delay={0.08}>
+      <Reveal>
         <h2 id={id} className="font-display uppercase leading-[0.95]">
           <span className="relative inline-block text-[clamp(3rem,8vw,6.2rem)] text-navy">
             Why
@@ -194,25 +140,7 @@ export function TitleWhyUs({ id }: { id?: string }) {
 export function TitleFeatured({ id }: { id?: string }) {
   return (
     <div aria-label="Featured projects">
-      {/* film-strip perforations */}
-      <Reveal direction="none">
-        <div className="mb-5 flex items-center gap-2" aria-hidden="true">
-          {Array.from({ length: 14 }).map((_, i) => (
-            <span
-              key={i}
-              className={cn(
-                "h-2 w-2.5 rounded-[3px] sm:w-3",
-                i === 4 ? "bg-brand" : "bg-charcoal/15"
-              )}
-            />
-          ))}
-          <span className="ml-2 font-archivo text-[10px] font-semibold uppercase tracking-[0.35em] text-mutedtxt sm:text-[11px]">
-            Portfolio — 05
-          </span>
-        </div>
-      </Reveal>
-
-      <Reveal delay={0.08}>
+      <Reveal>
         <h2 id={id} className="font-display uppercase leading-[0.95]">
           <span className="mb-1 flex items-center gap-3">
             <span className="h-px w-10 bg-brand" aria-hidden="true" />
@@ -244,23 +172,7 @@ export function TitleFeatured({ id }: { id?: string }) {
 export function TitleGetInTouch({ id }: { id?: string }) {
   return (
     <div aria-label="Get in touch" className="text-center">
-      <Reveal direction="none">
-        <div className="mb-5 flex items-center justify-center gap-3">
-          <span className="relative h-4 w-4" aria-hidden="true">
-            <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-white/40" />
-            <span className="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-white/40" />
-          </span>
-          <span className="font-archivo text-[10px] font-semibold uppercase tracking-[0.4em] text-cream sm:text-[11px]">
-            Get In Touch — 06
-          </span>
-          <span className="relative h-4 w-4" aria-hidden="true">
-            <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-white/40" />
-            <span className="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-white/40" />
-          </span>
-        </div>
-      </Reveal>
-
-      <Reveal delay={0.08}>
+      <Reveal>
         <h2 id={id} className="font-display uppercase leading-[0.95]">
           <span className="flex items-center justify-center gap-4 sm:gap-6">
             <span className="hidden h-px w-14 bg-white/25 sm:block" aria-hidden="true" />
