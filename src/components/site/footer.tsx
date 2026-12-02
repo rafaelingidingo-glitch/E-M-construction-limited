@@ -1,13 +1,8 @@
 "use client";
 
 import { ArrowUpRight, Instagram, Phone, MapPin } from "lucide-react";
-import {
-  COMPANY,
-  NAV_LINKS,
-  SERVICES,
-  WA_GENERAL,
-  type PageId,
-} from "@/lib/site-data";
+import { COMPANY, NAV_LINKS, SERVICES, WA_GENERAL, type PageId } from "@/lib/site-data";
+import { Logo } from "@/components/site/logo";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -35,11 +30,7 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <img
-              src="/em-logo-wide.png"
-              alt="E&M Construction Company logo"
-              className="h-11 w-auto rounded-lg"
-            />
+            <Logo variant="dark" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
               Reliable construction services and quality building materials to
               support your projects from foundation to completion.

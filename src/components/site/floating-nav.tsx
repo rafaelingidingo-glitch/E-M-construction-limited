@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X, Phone } from "lucide-react";
 import { COMPANY, NAV_LINKS, type PageId } from "@/lib/site-data";
+import { Logo } from "@/components/site/logo";
 import { cn } from "@/lib/utils";
 
 interface FloatingNavProps {
@@ -36,17 +37,13 @@ export function FloatingNav({ current, onNavigate }: FloatingNavProps) {
           scrolled && "shadow-[0_10px_40px_rgba(34,34,34,0.16)]"
         )}
       >
-        {/* Logo chip */}
+        {/* Logo */}
         <button
           onClick={() => go("home")}
           aria-label="E&M Construction — Home"
-          className="group flex shrink-0 items-center gap-2.5 rounded-full py-1 pl-1 pr-3 outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          className="group flex shrink-0 items-center rounded-full py-1 pl-1.5 pr-2 outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
-          <img
-            src="/em-logo-wide.png"
-            alt="E&M Construction Company logo"
-            className="h-9 w-auto rounded-full sm:h-10"
-          />
+          <Logo variant="light" />
         </button>
 
         {/* Desktop links */}

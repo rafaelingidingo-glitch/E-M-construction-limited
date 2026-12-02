@@ -25,7 +25,14 @@ import {
   type PageId,
 } from "@/lib/site-data";
 import { Reveal, StaggerGroup, StaggerItem, ParallaxImage } from "@/components/site/motion";
-import { SectionHeading } from "@/components/site/page-hero";
+import {
+  TitleWhoWeAre,
+  TitleWhatWeDo,
+  TitleMaterials,
+  TitleWhyUs,
+  TitleFeatured,
+  TitleGetInTouch,
+} from "@/components/site/section-titles";
 
 interface HomeProps {
   onNavigate: (page: PageId) => void;
@@ -46,8 +53,8 @@ function Hero({ onNavigate }: HomeProps) {
   const overlayOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.4]);
 
   return (
-    <section ref={ref} className="relative px-2 pt-2 sm:px-3 sm:pt-3" aria-label="Welcome">
-      <div className="relative overflow-hidden rounded-[1.5rem] bg-steel sm:rounded-[2rem]">
+    <section ref={ref} className="relative" aria-label="Welcome">
+      <div className="relative overflow-hidden bg-navy">
         {/* Parallax background photo */}
         <div className="absolute inset-0 overflow-hidden">
           <motion.img
@@ -66,16 +73,10 @@ function Hero({ onNavigate }: HomeProps) {
         {/* Content */}
         <motion.div
           style={{ y: contentY }}
-          className="relative flex min-h-[86vh] flex-col justify-end px-5 pb-8 pt-28 sm:min-h-[90vh] sm:px-9 sm:pb-10 lg:px-12"
+          className="relative flex min-h-[86vh] flex-col justify-end px-5 pb-8 pt-32 sm:min-h-[90vh] sm:px-9 sm:pb-10 lg:px-12"
         >
           <div className="max-w-3xl">
-            <Reveal direction="none">
-              <p className="mb-4 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/90 sm:text-xs">
-                <span className="h-px w-9 bg-brand" aria-hidden="true" />
-                E&amp;M Construction Company Limited
-              </p>
-            </Reveal>
-            <Reveal delay={0.1}>
+            <Reveal delay={0.05}>
               <h1 className="text-[2.6rem] font-bold leading-[1.05] text-white sm:text-6xl lg:text-[4.4rem]">
                 Building Quality.
                 <br />
@@ -194,16 +195,13 @@ function Introduction({ onNavigate }: HomeProps) {
 
         {/* Copy */}
         <div>
-          <SectionHeading
-            eyebrow="Who We Are"
-            title="Your Trusted Partner in Construction."
-            description="E&M Construction Company Limited is a Tanzanian construction company dedicated to delivering reliable construction services and supplying quality building materials. From residential homes to commercial and civil works, we support our clients through every stage of the build — from foundation to completion."
-          />
-          <Reveal delay={0.24}>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-mutedtxt">
-              Our team combines practical site experience with dependable material
-              supply, so your project gets the right workmanship and the right
-              materials at the right time.
+          <TitleWhoWeAre id="intro-heading" />
+          <Reveal delay={0.16}>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-mutedtxt sm:text-[17px]">
+              E&amp;M Construction Company Limited is a Tanzanian construction company dedicated to
+              delivering reliable construction services and supplying quality building materials.
+              From residential homes to commercial and civil works, we support our clients through
+              every stage of the build — from foundation to completion.
             </p>
           </Reveal>
           <Reveal delay={0.32}>
@@ -233,11 +231,15 @@ function ServicesSection({ onNavigate }: HomeProps) {
     <section className="bg-cream py-16 sm:py-24" aria-labelledby="services-heading">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading
-            eyebrow="What We Do"
-            title="Our Services"
-            description="Construction services and material supply working together — so your project moves forward without delays."
-          />
+          <div>
+            <TitleWhatWeDo id="services-heading" />
+            <Reveal delay={0.16}>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-mutedtxt">
+                Construction services and material supply working together — so your
+                project moves forward without delays.
+              </p>
+            </Reveal>
+          </div>
           <Reveal delay={0.2}>
             <button
               onClick={() => onNavigate("services")}
@@ -300,12 +302,14 @@ function ServicesSection({ onNavigate }: HomeProps) {
 function MaterialsSection() {
   return (
     <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24" aria-labelledby="materials-heading">
-      <SectionHeading
-        eyebrow="Building Materials"
-        title="Quality Materials for Every Stage of Your Build."
-        description="From cement and steel to roofing, bricks, sand and timber — we supply the essentials your project depends on. Request a price and we will respond promptly."
-        align="center"
-      />
+      <TitleMaterials id="materials-heading" />
+
+      <Reveal delay={0.16}>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-base leading-relaxed text-mutedtxt">
+          From cement and steel to roofing, bricks, sand and timber — we supply the
+          essentials your project depends on. Request a price and we will respond promptly.
+        </p>
+      </Reveal>
 
       <StaggerGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" stagger={0.1}>
         {PRODUCTS.map((product) => (
@@ -385,11 +389,13 @@ function WhyChooseUs() {
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         {/* Sticky heading column */}
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading
-            eyebrow="Why Choose Us"
-            title="A Partner You Can Build On."
-            description="Choosing the right construction partner is about trust. Here is what working with E&M Construction Company Limited gives you."
-          />
+          <TitleWhyUs id="why-heading" />
+          <Reveal delay={0.16}>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-mutedtxt">
+              Choosing the right construction partner is about trust. Here is what
+              working with E&amp;M Construction Company Limited gives you.
+            </p>
+          </Reveal>
           <Reveal delay={0.2}>
             <a
               href={WA_QUOTE}
@@ -441,11 +447,15 @@ function FeaturedProjects({ onNavigate }: HomeProps) {
   return (
     <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24" aria-labelledby="projects-heading">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <SectionHeading
-          eyebrow="Featured Projects"
-          title="Work We Are Proud Of."
-          description="A selection of images representing the type of projects we undertake. Authentic E&M project photographs will be featured as they become available."
-        />
+        <div>
+          <TitleFeatured id="projects-heading" />
+          <Reveal delay={0.16}>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-mutedtxt">
+              A selection of images representing the type of projects we undertake.
+              Authentic E&amp;M project photographs will be featured as they become available.
+            </p>
+          </Reveal>
+        </div>
         <Reveal delay={0.2}>
           <button
             onClick={() => onNavigate("projects")}
@@ -556,18 +566,8 @@ function CtaSection({ onNavigate }: HomeProps) {
         <div className="absolute -bottom-28 -right-16 h-72 w-72 rounded-full bg-sage/15 blur-3xl" aria-hidden="true" />
 
         <Reveal direction="none" className="relative">
-          <p className="mb-3 flex items-center justify-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-cream">
-            <span className="h-px w-8 bg-brand" aria-hidden="true" />
-            Get In Touch
-            <span className="h-px w-8 bg-brand" aria-hidden="true" />
-          </p>
-          <h2
-            id="cta-heading"
-            className="mx-auto max-w-2xl text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl"
-          >
-            Let&apos;s Build Something Great Together.
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/70">
+          <TitleGetInTouch id="cta-heading" />
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/70">
             Have a construction project or need quality building materials? Get
             in touch with our team today.
           </p>
