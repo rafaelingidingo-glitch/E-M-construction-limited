@@ -32,7 +32,6 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
   return (
     <>
       <PageHero
-        eyebrow="Projects"
         title="Our Project Gallery."
         subtitle="A portfolio of the residential, commercial and civil works we undertake. Authentic E&M project photographs will be added as they become available."
         image={IMAGES.villaWhite}
@@ -41,7 +40,6 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
 
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20" aria-labelledby="portfolio">
         <SectionHeading
-          eyebrow="Portfolio"
           title="From Homes to Infrastructure."
           description="Filter the gallery by project category and open any project for details."
         />

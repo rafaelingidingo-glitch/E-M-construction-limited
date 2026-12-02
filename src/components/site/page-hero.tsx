@@ -12,7 +12,6 @@ if (typeof window !== "undefined") {
 }
 
 interface PageHeroProps {
-  eyebrow: string;
   title: string;
   subtitle?: string;
   image: string;
@@ -21,7 +20,7 @@ interface PageHeroProps {
 
 // Image-led hero used at the top of every inner page.
 // The photograph un-clips and settles on mount for a cinematic entrance.
-export function PageHero({ eyebrow, title, subtitle, image, alt }: PageHeroProps) {
+export function PageHero({ title, subtitle, image, alt }: PageHeroProps) {
   const mediaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -56,12 +55,6 @@ export function PageHero({ eyebrow, title, subtitle, image, alt }: PageHeroProps
         aria-hidden="true"
       />
       <div className="relative mx-auto flex min-h-[42vh] w-full max-w-6xl flex-col justify-end px-5 pb-14 sm:min-h-[48vh] sm:px-8 sm:pb-16">
-        <Reveal direction="none">
-          <p className="mb-3 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-cream">
-            <span className="h-px w-8 bg-brand" aria-hidden="true" />
-            {eyebrow}
-          </p>
-        </Reveal>
         <MaskedHeading as="h1" className="max-w-3xl text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
           {title}
         </MaskedHeading>
@@ -77,7 +70,9 @@ export function PageHero({ eyebrow, title, subtitle, image, alt }: PageHeroProps
   );
 }
 
-// Small eyebrow + heading + optional description used across sections
+// Heading + optional description used across sections.
+// Eyebrow is optional and reserved for genuinely useful labels —
+// rendered as quiet typography only, never with decorative lines.
 export function SectionHeading({
   eyebrow,
   title,
@@ -85,7 +80,7 @@ export function SectionHeading({
   align = "left",
   dark = false,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
   align?: "left" | "center";
@@ -93,16 +88,17 @@ export function SectionHeading({
 }) {
   return (
     <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <Reveal direction="none">
-        <p
-          className={`mb-3 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] ${
-            dark ? "text-cream" : "text-steel-deep"
-          } ${align === "center" ? "justify-center" : ""}`}
-        >
-          <span className="h-px w-8 bg-brand" aria-hidden="true" />
-          {eyebrow}
-        </p>
-      </Reveal>
+      {eyebrow && (
+        <Reveal direction="none">
+          <p
+            className={`mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] ${
+              dark ? "text-cream/80" : "text-brand"
+            } ${align === "center" ? "text-center" : ""}`}
+          >
+            {eyebrow}
+          </p>
+        </Reveal>
+      )}
       <MaskedHeading
         className={`text-3xl font-bold leading-[1.12] sm:text-4xl lg:text-[2.6rem] ${
           dark ? "text-white" : "text-charcoal"

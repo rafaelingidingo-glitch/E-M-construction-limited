@@ -36,7 +36,6 @@ export function About({ onNavigate }: AboutProps) {
   return (
     <>
       <PageHero
-        eyebrow="About Us"
         title="Your Trusted Partner in Construction."
         subtitle="E&M Construction Company Limited — construction services and quality building materials, from foundation to completion."
         image={IMAGES.teamPlans}
@@ -48,7 +47,6 @@ export function About({ onNavigate }: AboutProps) {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <SectionHeading
-              eyebrow="Company Introduction"
               title="Built on Reliability. Driven by Quality."
               description="E&M Construction Company Limited is a Tanzanian construction company offering two connected strengths: dependable construction services and a reliable supply of quality building materials."
             />
@@ -88,7 +86,6 @@ export function About({ onNavigate }: AboutProps) {
       <section className="bg-cream py-16 sm:py-24" aria-labelledby="mission-vision">
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
           <SectionHeading
-            eyebrow="Direction"
             title="Our Mission & Vision"
             align="center"
           />
@@ -129,7 +126,6 @@ export function About({ onNavigate }: AboutProps) {
         <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16">
           <div>
             <SectionHeading
-              eyebrow="Core Values"
               title="The Values Behind Our Work."
               description="These values guide how we build, how we supply and how we treat every client."
             />
@@ -173,7 +169,6 @@ export function About({ onNavigate }: AboutProps) {
       <section className="bg-lightgrey py-16 sm:py-24" aria-labelledby="approach">
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
           <SectionHeading
-            eyebrow="How We Work"
             title="Our Approach to Every Project."
             align="center"
             description="A simple, disciplined way of working that keeps projects clear and clients confident."

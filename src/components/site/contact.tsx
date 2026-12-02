@@ -74,7 +74,6 @@ export function ContactPage({ prefillService }: ContactPageProps) {
   return (
     <>
       <PageHero
-        eyebrow="Contact Us"
         title="Let's Talk About Your Project."
         subtitle="Call, WhatsApp or send us a message — our team is ready to help with construction services and building materials."
         image={IMAGES.industrialWorker}
@@ -86,7 +85,6 @@ export function ContactPage({ prefillService }: ContactPageProps) {
           {/* Contact information */}
           <div>
             <SectionHeading
-              eyebrow="Get In Touch"
               title="We're Ready When You Are."
               description="Reach us through any of the channels below — or send the form and we will respond to you as soon as possible."
             />

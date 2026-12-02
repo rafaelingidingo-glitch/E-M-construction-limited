@@ -13,7 +13,6 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
   return (
     <>
       <PageHero
-        eyebrow="Our Services"
         title="Construction Services Built Around Your Project."
         subtitle="Building construction, civil engineering and construction works, and dependable building material supply — under one roof."
         image={IMAGES.buildingConstruction}
@@ -42,16 +41,12 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                     loading="lazy"
                     className="aspect-[4/3] w-full object-cover"
                   />
-                  <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-charcoal">
-                    {String(i + 1).padStart(2, "0")} — E&amp;M Service
-                  </span>
                 </figure>
               </Reveal>
 
               {/* Copy */}
               <div className={i % 2 === 1 ? "lg:order-1" : ""}>
                 <SectionHeading
-                  eyebrow={`Service ${String(i + 1).padStart(2, "0")}`}
                   title={service.title}
                   description={service.description}
                 />

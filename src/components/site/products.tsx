@@ -32,7 +32,6 @@ export function ProductsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Products"
         title="Building Materials Catalogue."
         subtitle="Quality cement, steel, roofing, bricks, sand, timber and other building essentials — supplied reliably to your site."
         image={IMAGES.materialsSupply}
@@ -41,7 +40,6 @@ export function ProductsPage() {
 
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20" aria-labelledby="catalogue">
         <SectionHeading
-          eyebrow="Catalogue"
           title="What We Supply."
           description="Browse our building material categories and request a price — our team will respond promptly with details."
         />
