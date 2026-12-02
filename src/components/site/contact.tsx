@@ -81,9 +81,9 @@ export function ContactPage({ prefillService }: ContactPageProps) {
       />
 
       <section className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20" aria-labelledby="contact-section">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-14">
+        <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-14">
           {/* Contact information */}
-          <div>
+          <div className="min-w-0">
             <SectionHeading
               title="We're Ready When You Are."
               description="Reach us through any of the channels below — or send the form and we will respond to you as soon as possible."
@@ -143,7 +143,7 @@ export function ContactPage({ prefillService }: ContactPageProps) {
                       <span className="block text-xs font-semibold uppercase tracking-widest text-mutedtxt">
                         Instagram
                       </span>
-                      <span className="mt-0.5 block text-base font-semibold text-charcoal">
+                      <span className="mt-0.5 block break-all text-base font-semibold text-charcoal">
                         eandm_construction_compan_ltd
                       </span>
                     </span>
@@ -180,7 +180,7 @@ export function ContactPage({ prefillService }: ContactPageProps) {
           </div>
 
           {/* Contact form */}
-          <Reveal direction="left" delay={0.1}>
+          <Reveal direction="left" delay={0.1} className="min-w-0">
             <div className="rounded-[1.75rem] border border-black/5 bg-white p-6 shadow-[0_16px_44px_rgba(34,34,34,0.08)] sm:p-8">
               <h3 className="text-xl font-bold text-charcoal sm:text-2xl">Send Us a Message</h3>
               <p className="mt-1.5 text-sm text-mutedtxt">
@@ -208,8 +208,8 @@ export function ContactPage({ prefillService }: ContactPageProps) {
               )}
 
               <form onSubmit={handleSubmit} className="mt-6 grid gap-4" noValidate={false}>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="grid gap-1.5">
+                <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                  <label className="grid min-w-0 gap-1.5">
                     <span className="text-sm font-medium text-charcoal">
                       Name <span className="text-brand">*</span>
                     </span>
@@ -219,10 +219,10 @@ export function ContactPage({ prefillService }: ContactPageProps) {
                       value={form.name}
                       onChange={update("name")}
                       placeholder="Your full name"
-                      className="h-12 rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none transition-all placeholder:text-mutedtxt/60 focus:border-brand focus:ring-2 focus:ring-brand/25"
+                      className="h-12 w-full min-w-0 rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none transition-all placeholder:text-mutedtxt/60 focus:border-brand focus:ring-2 focus:ring-brand/25"
                     />
                   </label>
-                  <label className="grid gap-1.5">
+                  <label className="grid min-w-0 gap-1.5">
                     <span className="text-sm font-medium text-charcoal">
                       Email <span className="text-brand">*</span>
                     </span>
@@ -232,12 +232,12 @@ export function ContactPage({ prefillService }: ContactPageProps) {
                       value={form.email}
                       onChange={update("email")}
                       placeholder="you@example.com"
-                      className="h-12 rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none transition-all placeholder:text-mutedtxt/60 focus:border-brand focus:ring-2 focus:ring-brand/25"
+                      className="h-12 w-full min-w-0 rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none transition-all placeholder:text-mutedtxt/60 focus:border-brand focus:ring-2 focus:ring-brand/25"
                     />
                   </label>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="grid gap-1.5">
+                <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+                  <label className="grid min-w-0 gap-1.5">
                     <span className="text-sm font-medium text-charcoal">
                       Phone Number <span className="text-brand">*</span>
                     </span>
@@ -247,10 +247,10 @@ export function ContactPage({ prefillService }: ContactPageProps) {
                       value={form.phone}
                       onChange={update("phone")}
                       placeholder="+255 ..."
-                      className="h-12 rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none transition-all placeholder:text-mutedtxt/60 focus:border-brand focus:ring-2 focus:ring-brand/25"
+                      className="h-12 w-full min-w-0 rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none transition-all placeholder:text-mutedtxt/60 focus:border-brand focus:ring-2 focus:ring-brand/25"
                     />
                   </label>
-                  <label className="grid gap-1.5">
+                  <label className="grid min-w-0 gap-1.5">
                     <span className="text-sm font-medium text-charcoal">
                       Service Required <span className="text-brand">*</span>
                     </span>
@@ -258,7 +258,7 @@ export function ContactPage({ prefillService }: ContactPageProps) {
                       required
                       value={form.service}
                       onChange={update("service")}
-                      className="h-12 appearance-none rounded-2xl border border-black/10 bg-white px-4 text-sm text-charcoal outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand/25"
+                      className="h-12 w-full min-w-0 max-w-full appearance-none rounded-2xl border border-black/10 bg-white px-4 text-sm text-charcoal outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand/25"
                     >
                       {SERVICE_OPTIONS.map((option) => (
                         <option key={option} value={option}>
@@ -268,7 +268,7 @@ export function ContactPage({ prefillService }: ContactPageProps) {
                     </select>
                   </label>
                 </div>
-                <label className="grid gap-1.5">
+                <label className="grid min-w-0 gap-1.5">
                   <span className="text-sm font-medium text-charcoal">
                     Message <span className="text-brand">*</span>
                   </span>
@@ -278,7 +278,7 @@ export function ContactPage({ prefillService }: ContactPageProps) {
                     value={form.message}
                     onChange={update("message")}
                     placeholder="Tell us about your project or the materials you need..."
-                    className="resize-none rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition-all placeholder:text-mutedtxt/60 focus:border-brand focus:ring-2 focus:ring-brand/25"
+                    className="w-full min-w-0 resize-none rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition-all placeholder:text-mutedtxt/60 focus:border-brand focus:ring-2 focus:ring-brand/25"
                   />
                 </label>
                 <button

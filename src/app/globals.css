@@ -248,3 +248,19 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
+/* Form controls — never overflow their container.
+   All fields use border-box sizing and are capped at 100% width,
+   so long option text (e.g. the Service dropdown) wraps/ellipsises
+   instead of pushing past the form card. */
+input,
+select,
+textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+select {
+  width: 100%;
+  text-overflow: ellipsis;
+}
